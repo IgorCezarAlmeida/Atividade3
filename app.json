@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Atividade 3 - PSA II",
+    "slug": "atividade3-psa2",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.atividade3.psa2"
+    },
+    "ios": {
+      "bundleIdentifier": "com.atividade3.psa2"
+    }
+  }
+}

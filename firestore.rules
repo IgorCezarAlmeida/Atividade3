@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /Usuarios/{uid} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function validUsuario() {
+        return request.resource.data.keys().hasAll([
+            'nome',
+            'email',
+            'telefone',
+            'criadoEm'
+          ])
+          && request.resource.data.keys().hasOnly([
+            'nome',
+            'email',
+            'telefone',
+            'criadoEm'
+          ])
+          && request.resource.data.nome is string
+          && request.resource.data.email is string
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.telefone is string
+          && request.resource.data.criadoEm is timestamp;
+      }
+
+      allow create: if isOwner() && validUsuario();
+      allow get: if isOwner();
+      allow list, update, delete: if false;
+    }
+  }
+}
